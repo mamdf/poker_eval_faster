@@ -29,10 +29,7 @@ cdef stdint.uint32_t[:] handdat = dat[:]
 
 
 cpdef stdint.uint32_t evaluate_c(h):
-    """ Takes a hand as an array of strings (as above)
-    Returns a dict of the hand's stats.
-    value is an integer whose value that can be compared to other hand values.
-	Larger number = better hand"""
+    """Rank 5 to 7 card ids (1..52). A larger value is a better hand."""
     cdef stdint.uint32_t p = 53
     cdef stdint.uint32_t suma
     cdef unsigned short i
@@ -49,7 +46,7 @@ cpdef stdint.uint32_t evaluate_c(h):
 
 cdef int create_deck(int[:] dead_cards, int len_dead_cards, int results[]):
     """
-    Create all deck cards (int 1 to 53) less dead cards.
+    Create all deck cards (int 1 to 52) less dead cards.
     :param dead_cards: memoryview
     :param len_dead_cards: int length dead_cards
     :param results: C array will be append deck cards

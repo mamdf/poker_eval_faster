@@ -44,14 +44,14 @@ print(combo_id_to_str(hero_id), combo_id_to_str(villain_id))
 print(counts.wins, counts.ties, counts.losses)
 ```
 
-For a subset file, use the artifact helpers because local indices and canonical ids may differ:
+For a subset file, use only ids it was built with, and the artifact helpers, because local indices and canonical ids may differ:
 
 ```python
 from poker_eval_faster import read_hu_preflop_lookup
 
 artifact = read_hu_preflop_lookup("subset.bin")
-hero_id = 1325
-villain_id = 1311
+hero_id = 200
+villain_id = 60
 
 counts = artifact.lookup_combo_ids_ordered(hero_id, villain_id)
 print(artifact.combo_id_str(hero_id), artifact.combo_id_str(villain_id))

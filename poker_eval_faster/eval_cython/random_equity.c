@@ -2932,7 +2932,7 @@ static PyObject *__pyx_builtin_id;
 static const char __pyx_k_c[] = "c";
 static const char __pyx_k_name[] = "name";
 static const char __pyx_k_fortran[] = "fortran";
-static const char __pyx_k_Uniform_postflop_Monte_Carlo_wit[] = "Uniform postflop Monte Carlo with per-call state and split-pot accounting.";
+static const char __pyx_k_Uniform_preflop_and_postflop_Mon[] = "Uniform preflop and postflop Monte Carlo with per-call state and split-pot accounting.";
 /* #### Code section: decls ### */
 static int __pyx_array___pyx_pf_15View_dot_MemoryView_5array___cinit__(struct __pyx_array_obj *__pyx_v_self, PyObject *__pyx_v_shape, Py_ssize_t __pyx_v_itemsize, PyObject *__pyx_v_format, PyObject *__pyx_v_mode, int __pyx_v_allocate_buffer); /* proto */
 static int __pyx_array___pyx_pf_15View_dot_MemoryView_5array_2__getbuffer__(struct __pyx_array_obj *__pyx_v_self, Py_buffer *__pyx_v_info, int __pyx_v_flags); /* proto */
@@ -18695,7 +18695,7 @@ namespace {
   {
       PyModuleDef_HEAD_INIT,
       "random_equity",
-      __pyx_k_Uniform_postflop_Monte_Carlo_wit, /* m_doc */
+      __pyx_k_Uniform_preflop_and_postflop_Mon, /* m_doc */
     #if CYTHON_USE_MODULE_STATE
       sizeof(__pyx_mstatetype), /* m_size */
     #else
@@ -19465,7 +19465,7 @@ __Pyx_RefNannySetupContext("PyInit_random_equity", 0);
 
   /* "poker_eval_faster/eval_cython/random_equity.pyx":1
  * # cython: boundscheck=False, wraparound=False, cdivision=True             # <<<<<<<<<<<<<<
- * """Uniform postflop Monte Carlo with per-call state and split-pot accounting."""
+ * """Uniform preflop and postflop Monte Carlo with per-call state and split-pot accounting."""
  * from libc.stdint cimport uint32_t, uint64_t
 */
   __pyx_t_4 = __Pyx_PyDict_NewPresized(0); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 1, __pyx_L1_error)

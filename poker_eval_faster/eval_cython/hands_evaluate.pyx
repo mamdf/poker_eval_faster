@@ -14,7 +14,7 @@ cdef int EVAL_START = 53
 
 cdef inline void sum_new_card(int new_card, stdint.uint32_t sum_hands[], int num_hands, stdint.uint32_t new_sum_hands[]) noexcept nogil:
     """
-    :param new_card: card rank (1,53) to sum to each eval hand value
+    :param new_card: card id (1..52) to sum to each eval hand value
     :param sum_hands: array with eval hands values
     :param num_hands: sum hands length
     :param new_sum_hands: array to save new eval hands values
@@ -40,7 +40,7 @@ cdef inline void eval_hands(stdint.uint32_t sum_hands[], int num_hands, double r
     Compare two or more eval hands numbers and figured out winner (or ties)
     :param sum_hands: array with eval hands values
     :param num_hands: sum hands length
-    :param results: array to save number of win and tie per hand
+    :param results: wins per hand, then ties per hand (a k-way tie adds 1/k to each tied hand)
     :return: None
     """
     cdef int i, win_id = 0
@@ -220,7 +220,7 @@ cdef void _evaluate_heads_up_counts(int hero1, int hero2,
 cpdef object evaluate_hands_c(int[:] hands, int[:] board=array('i', [])):
     """
     Evaluate hands vs Board, if board is incomplete (< 5) complete it with all possible cards and eval it.
-    :return: [win hand 1, win hand 2, tie hand 1, tie hand 2 ... ]
+    :return: [win hand 1, win hand 2, ..., tie hand 1, tie hand 2, ...]; a k-way tie adds 1/k to each tied hand
     """
     cdef:
         stdint.uint32_t tmp_sum, sum_board
