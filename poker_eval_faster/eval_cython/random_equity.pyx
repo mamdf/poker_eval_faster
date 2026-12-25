@@ -1,5 +1,5 @@
 # cython: boundscheck=False, wraparound=False, cdivision=True
-"""Uniform postflop Monte Carlo with per-call state and split-pot accounting."""
+"""Uniform preflop and postflop Monte Carlo with per-call state and split-pot accounting."""
 from libc.stdint cimport uint32_t, uint64_t
 from libc.string cimport memcpy
 

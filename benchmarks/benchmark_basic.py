@@ -48,7 +48,7 @@ def main() -> None:
     )
 
     _bench(
-        "evaluate_one_hand_vs_all (turn)",
+        "evaluate_one_hand_vs_all (flop)",
         lambda: evaluate_one_hand_vs_all(hand, board2),
         args.iters,
     )

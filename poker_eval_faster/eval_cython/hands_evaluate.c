@@ -17052,7 +17052,7 @@ static PyObject *__pyx_format_from_typeinfo(__Pyx_TypeInfo const *__pyx_v_type) 
  * 
  * cdef inline void sum_new_card(int new_card, stdint.uint32_t sum_hands[], int num_hands, stdint.uint32_t new_sum_hands[]) noexcept nogil:             # <<<<<<<<<<<<<<
  *     """
- *     :param new_card: card rank (1,53) to sum to each eval hand value
+ *     :param new_card: card id (1..52) to sum to each eval hand value
 */
 
 static CYTHON_INLINE void __pyx_f_17poker_eval_faster_11eval_cython_14hands_evaluate_sum_new_card(int __pyx_v_new_card, uint32_t *__pyx_v_sum_hands, int __pyx_v_num_hands, uint32_t *__pyx_v_new_sum_hands) {
@@ -17095,7 +17095,7 @@ static CYTHON_INLINE void __pyx_f_17poker_eval_faster_11eval_cython_14hands_eval
  * 
  * cdef inline void sum_new_card(int new_card, stdint.uint32_t sum_hands[], int num_hands, stdint.uint32_t new_sum_hands[]) noexcept nogil:             # <<<<<<<<<<<<<<
  *     """
- *     :param new_card: card rank (1,53) to sum to each eval hand value
+ *     :param new_card: card id (1..52) to sum to each eval hand value
 */
 
   /* function exit code */
@@ -19385,7 +19385,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_17poker_eval_faster_11eval_cython_14hands_evaluate_2evaluate_hands_c, "\n    Evaluate hands vs Board, if board is incomplete (< 5) complete it with all possible cards and eval it.\n    :return: [win hand 1, win hand 2, tie hand 1, tie hand 2 ... ]\n    ");
+PyDoc_STRVAR(__pyx_doc_17poker_eval_faster_11eval_cython_14hands_evaluate_2evaluate_hands_c, "\n    Evaluate hands vs Board, if board is incomplete (< 5) complete it with all possible cards and eval it.\n    :return: [win hand 1, win hand 2, ..., tie hand 1, tie hand 2, ...]; a k-way tie adds 1/k to each tied hand\n    ");
 static PyMethodDef __pyx_mdef_17poker_eval_faster_11eval_cython_14hands_evaluate_3evaluate_hands_c = {"evaluate_hands_c", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_17poker_eval_faster_11eval_cython_14hands_evaluate_3evaluate_hands_c, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_17poker_eval_faster_11eval_cython_14hands_evaluate_2evaluate_hands_c};
 static PyObject *__pyx_pw_17poker_eval_faster_11eval_cython_14hands_evaluate_3evaluate_hands_c(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
