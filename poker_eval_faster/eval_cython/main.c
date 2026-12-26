@@ -17147,8 +17147,8 @@ static PyObject *__pyx_pf_17poker_eval_faster_11eval_cython_4main__load_handrank
  * 
  * 
  * cpdef stdint.uint32_t evaluate_c(h):             # <<<<<<<<<<<<<<
- *     """ Takes a hand as an array of strings (as above)
- *     Returns a dict of the hand's stats.
+ *     """Rank 5 to 7 card ids (1..52). A larger value is a better hand."""
+ *     cdef stdint.uint32_t p = 53
 */
 
 static PyObject *__pyx_pw_17poker_eval_faster_11eval_cython_4main_3evaluate_c(PyObject *__pyx_self, 
@@ -17180,26 +17180,26 @@ static uint32_t __pyx_f_17poker_eval_faster_11eval_cython_4main_evaluate_c(PyObj
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("evaluate_c", 0);
 
-  /* "poker_eval_faster/eval_cython/main.pyx":36
- *     value is an integer whose value that can be compared to other hand values.
- * 	Larger number = better hand"""
+  /* "poker_eval_faster/eval_cython/main.pyx":33
+ * cpdef stdint.uint32_t evaluate_c(h):
+ *     """Rank 5 to 7 card ids (1..52). A larger value is a better hand."""
  *     cdef stdint.uint32_t p = 53             # <<<<<<<<<<<<<<
  *     cdef stdint.uint32_t suma
  *     cdef unsigned short i
 */
   __pyx_v_p = 53;
 
-  /* "poker_eval_faster/eval_cython/main.pyx":39
+  /* "poker_eval_faster/eval_cython/main.pyx":36
  *     cdef stdint.uint32_t suma
  *     cdef unsigned short i
  *     cdef unsigned short len_h = len(h)             # <<<<<<<<<<<<<<
  *     for i in range(len_h):
  *         suma = p + h[i]
 */
-  __pyx_t_1 = PyObject_Length(__pyx_v_h); if (unlikely(__pyx_t_1 == ((Py_ssize_t)-1))) __PYX_ERR(0, 39, __pyx_L1_error)
+  __pyx_t_1 = PyObject_Length(__pyx_v_h); if (unlikely(__pyx_t_1 == ((Py_ssize_t)-1))) __PYX_ERR(0, 36, __pyx_L1_error)
   __pyx_v_len_h = __pyx_t_1;
 
-  /* "poker_eval_faster/eval_cython/main.pyx":40
+  /* "poker_eval_faster/eval_cython/main.pyx":37
  *     cdef unsigned short i
  *     cdef unsigned short len_h = len(h)
  *     for i in range(len_h):             # <<<<<<<<<<<<<<
@@ -17211,44 +17211,44 @@ static uint32_t __pyx_f_17poker_eval_faster_11eval_cython_4main_evaluate_c(PyObj
   for (__pyx_t_4 = 0; __pyx_t_4 < __pyx_t_3; __pyx_t_4+=1) {
     __pyx_v_i = __pyx_t_4;
 
-    /* "poker_eval_faster/eval_cython/main.pyx":41
+    /* "poker_eval_faster/eval_cython/main.pyx":38
  *     cdef unsigned short len_h = len(h)
  *     for i in range(len_h):
  *         suma = p + h[i]             # <<<<<<<<<<<<<<
  *         p = handdat[suma]
  * 
 */
-    __pyx_t_5 = __Pyx_PyLong_From_uint32_t(__pyx_v_p); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 41, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_PyLong_From_uint32_t(__pyx_v_p); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 38, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
-    __pyx_t_6 = __Pyx_GetItemInt(__pyx_v_h, __pyx_v_i, unsigned short, 0, __Pyx_PyLong_From_unsigned_short, 0, 0, 1, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 41, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_GetItemInt(__pyx_v_h, __pyx_v_i, unsigned short, 0, __Pyx_PyLong_From_unsigned_short, 0, 0, 1, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 38, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
-    __pyx_t_7 = PyNumber_Add(__pyx_t_5, __pyx_t_6); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 41, __pyx_L1_error)
+    __pyx_t_7 = PyNumber_Add(__pyx_t_5, __pyx_t_6); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 38, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_7);
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    __pyx_t_8 = __Pyx_PyLong_As_uint32_t(__pyx_t_7); if (unlikely((__pyx_t_8 == ((uint32_t)-1)) && PyErr_Occurred())) __PYX_ERR(0, 41, __pyx_L1_error)
+    __pyx_t_8 = __Pyx_PyLong_As_uint32_t(__pyx_t_7); if (unlikely((__pyx_t_8 == ((uint32_t)-1)) && PyErr_Occurred())) __PYX_ERR(0, 38, __pyx_L1_error)
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     __pyx_v_suma = __pyx_t_8;
 
-    /* "poker_eval_faster/eval_cython/main.pyx":42
+    /* "poker_eval_faster/eval_cython/main.pyx":39
  *     for i in range(len_h):
  *         suma = p + h[i]
  *         p = handdat[suma]             # <<<<<<<<<<<<<<
  * 
  *     if len_h==5 or len_h==6:
 */
-    if (unlikely(!__pyx_v_17poker_eval_faster_11eval_cython_4main_handdat.memview)) { __Pyx_RaiseUnboundLocalError("handdat"); __PYX_ERR(0, 42, __pyx_L1_error) }
+    if (unlikely(!__pyx_v_17poker_eval_faster_11eval_cython_4main_handdat.memview)) { __Pyx_RaiseUnboundLocalError("handdat"); __PYX_ERR(0, 39, __pyx_L1_error) }
     __pyx_t_9 = __pyx_v_suma;
     __pyx_t_10 = -1;
     if (unlikely(__pyx_t_9 >= (size_t)__pyx_v_17poker_eval_faster_11eval_cython_4main_handdat.shape[0])) __pyx_t_10 = 0;
     if (unlikely(__pyx_t_10 != -1)) {
       __Pyx_RaiseBufferIndexError(__pyx_t_10);
-      __PYX_ERR(0, 42, __pyx_L1_error)
+      __PYX_ERR(0, 39, __pyx_L1_error)
     }
     __pyx_v_p = (*((uint32_t const  *) ( /* dim=0 */ (__pyx_v_17poker_eval_faster_11eval_cython_4main_handdat.data + __pyx_t_9 * __pyx_v_17poker_eval_faster_11eval_cython_4main_handdat.strides[0]) )));
   }
 
-  /* "poker_eval_faster/eval_cython/main.pyx":44
+  /* "poker_eval_faster/eval_cython/main.pyx":41
  *         p = handdat[suma]
  * 
  *     if len_h==5 or len_h==6:             # <<<<<<<<<<<<<<
@@ -17259,24 +17259,24 @@ static uint32_t __pyx_f_17poker_eval_faster_11eval_cython_4main_evaluate_c(PyObj
     case 5:
     case 6:
 
-    /* "poker_eval_faster/eval_cython/main.pyx":45
+    /* "poker_eval_faster/eval_cython/main.pyx":42
  * 
  *     if len_h==5 or len_h==6:
  *         p = handdat[p]             # <<<<<<<<<<<<<<
  * 
  *     return p
 */
-    if (unlikely(!__pyx_v_17poker_eval_faster_11eval_cython_4main_handdat.memview)) { __Pyx_RaiseUnboundLocalError("handdat"); __PYX_ERR(0, 45, __pyx_L1_error) }
+    if (unlikely(!__pyx_v_17poker_eval_faster_11eval_cython_4main_handdat.memview)) { __Pyx_RaiseUnboundLocalError("handdat"); __PYX_ERR(0, 42, __pyx_L1_error) }
     __pyx_t_9 = __pyx_v_p;
     __pyx_t_10 = -1;
     if (unlikely(__pyx_t_9 >= (size_t)__pyx_v_17poker_eval_faster_11eval_cython_4main_handdat.shape[0])) __pyx_t_10 = 0;
     if (unlikely(__pyx_t_10 != -1)) {
       __Pyx_RaiseBufferIndexError(__pyx_t_10);
-      __PYX_ERR(0, 45, __pyx_L1_error)
+      __PYX_ERR(0, 42, __pyx_L1_error)
     }
     __pyx_v_p = (*((uint32_t const  *) ( /* dim=0 */ (__pyx_v_17poker_eval_faster_11eval_cython_4main_handdat.data + __pyx_t_9 * __pyx_v_17poker_eval_faster_11eval_cython_4main_handdat.strides[0]) )));
 
-    /* "poker_eval_faster/eval_cython/main.pyx":44
+    /* "poker_eval_faster/eval_cython/main.pyx":41
  *         p = handdat[suma]
  * 
  *     if len_h==5 or len_h==6:             # <<<<<<<<<<<<<<
@@ -17287,7 +17287,7 @@ static uint32_t __pyx_f_17poker_eval_faster_11eval_cython_4main_evaluate_c(PyObj
     default: break;
   }
 
-  /* "poker_eval_faster/eval_cython/main.pyx":47
+  /* "poker_eval_faster/eval_cython/main.pyx":44
  *         p = handdat[p]
  * 
  *     return p             # <<<<<<<<<<<<<<
@@ -17301,8 +17301,8 @@ static uint32_t __pyx_f_17poker_eval_faster_11eval_cython_4main_evaluate_c(PyObj
  * 
  * 
  * cpdef stdint.uint32_t evaluate_c(h):             # <<<<<<<<<<<<<<
- *     """ Takes a hand as an array of strings (as above)
- *     Returns a dict of the hand's stats.
+ *     """Rank 5 to 7 card ids (1..52). A larger value is a better hand."""
+ *     cdef stdint.uint32_t p = 53
 */
 
   /* function exit code */
@@ -17325,7 +17325,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_17poker_eval_faster_11eval_cython_4main_2evaluate_c, " Takes a hand as an array of strings (as above)\n    Returns a dict of the hand's stats.\n    value is an integer whose value that can be compared to other hand values.\n\tLarger number = better hand");
+PyDoc_STRVAR(__pyx_doc_17poker_eval_faster_11eval_cython_4main_2evaluate_c, "Rank 5 to 7 card ids (1..52). A larger value is a better hand.");
 static PyMethodDef __pyx_mdef_17poker_eval_faster_11eval_cython_4main_3evaluate_c = {"evaluate_c", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_17poker_eval_faster_11eval_cython_4main_3evaluate_c, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_17poker_eval_faster_11eval_cython_4main_2evaluate_c};
 static PyObject *__pyx_pw_17poker_eval_faster_11eval_cython_4main_3evaluate_c(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
@@ -17431,12 +17431,12 @@ static PyObject *__pyx_pf_17poker_eval_faster_11eval_cython_4main_2evaluate_c(CY
   return __pyx_r;
 }
 
-/* "poker_eval_faster/eval_cython/main.pyx":50
+/* "poker_eval_faster/eval_cython/main.pyx":47
  * 
  * 
  * cdef int create_deck(int[:] dead_cards, int len_dead_cards, int results[]):             # <<<<<<<<<<<<<<
  *     """
- *     Create all deck cards (int 1 to 53) less dead cards.
+ *     Create all deck cards (int 1 to 52) less dead cards.
 */
 
 static int __pyx_f_17poker_eval_faster_11eval_cython_4main_create_deck(__Pyx_memviewslice __pyx_v_dead_cards, int __pyx_v_len_dead_cards, int *__pyx_v_results) {
@@ -17456,7 +17456,7 @@ static int __pyx_f_17poker_eval_faster_11eval_cython_4main_create_deck(__Pyx_mem
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
 
-  /* "poker_eval_faster/eval_cython/main.pyx":60
+  /* "poker_eval_faster/eval_cython/main.pyx":57
  *     cdef:
  *         int i, j
  *         int num_cards = 0             # <<<<<<<<<<<<<<
@@ -17465,7 +17465,7 @@ static int __pyx_f_17poker_eval_faster_11eval_cython_4main_create_deck(__Pyx_mem
 */
   __pyx_v_num_cards = 0;
 
-  /* "poker_eval_faster/eval_cython/main.pyx":62
+  /* "poker_eval_faster/eval_cython/main.pyx":59
  *         int num_cards = 0
  *         bint flag
  *     for i in range(1, 53):             # <<<<<<<<<<<<<<
@@ -17475,7 +17475,7 @@ static int __pyx_f_17poker_eval_faster_11eval_cython_4main_create_deck(__Pyx_mem
   for (__pyx_t_1 = 1; __pyx_t_1 < 53; __pyx_t_1+=1) {
     __pyx_v_i = __pyx_t_1;
 
-    /* "poker_eval_faster/eval_cython/main.pyx":63
+    /* "poker_eval_faster/eval_cython/main.pyx":60
  *         bint flag
  *     for i in range(1, 53):
  *         flag = True             # <<<<<<<<<<<<<<
@@ -17484,7 +17484,7 @@ static int __pyx_f_17poker_eval_faster_11eval_cython_4main_create_deck(__Pyx_mem
 */
     __pyx_v_flag = 1;
 
-    /* "poker_eval_faster/eval_cython/main.pyx":64
+    /* "poker_eval_faster/eval_cython/main.pyx":61
  *     for i in range(1, 53):
  *         flag = True
  *         for j in range(len_dead_cards):             # <<<<<<<<<<<<<<
@@ -17496,7 +17496,7 @@ static int __pyx_f_17poker_eval_faster_11eval_cython_4main_create_deck(__Pyx_mem
     for (__pyx_t_4 = 0; __pyx_t_4 < __pyx_t_3; __pyx_t_4+=1) {
       __pyx_v_j = __pyx_t_4;
 
-      /* "poker_eval_faster/eval_cython/main.pyx":65
+      /* "poker_eval_faster/eval_cython/main.pyx":62
  *         flag = True
  *         for j in range(len_dead_cards):
  *             if dead_cards[j] == i:             # <<<<<<<<<<<<<<
@@ -17511,12 +17511,12 @@ static int __pyx_f_17poker_eval_faster_11eval_cython_4main_create_deck(__Pyx_mem
       } else if (unlikely(__pyx_t_5 >= __pyx_v_dead_cards.shape[0])) __pyx_t_6 = 0;
       if (unlikely(__pyx_t_6 != -1)) {
         __Pyx_RaiseBufferIndexError(__pyx_t_6);
-        __PYX_ERR(0, 65, __pyx_L1_error)
+        __PYX_ERR(0, 62, __pyx_L1_error)
       }
       __pyx_t_7 = ((*((int *) ( /* dim=0 */ (__pyx_v_dead_cards.data + __pyx_t_5 * __pyx_v_dead_cards.strides[0]) ))) == __pyx_v_i);
       if (__pyx_t_7) {
 
-        /* "poker_eval_faster/eval_cython/main.pyx":66
+        /* "poker_eval_faster/eval_cython/main.pyx":63
  *         for j in range(len_dead_cards):
  *             if dead_cards[j] == i:
  *                 flag = False             # <<<<<<<<<<<<<<
@@ -17525,7 +17525,7 @@ static int __pyx_f_17poker_eval_faster_11eval_cython_4main_create_deck(__Pyx_mem
 */
         __pyx_v_flag = 0;
 
-        /* "poker_eval_faster/eval_cython/main.pyx":67
+        /* "poker_eval_faster/eval_cython/main.pyx":64
  *             if dead_cards[j] == i:
  *                 flag = False
  *                 break             # <<<<<<<<<<<<<<
@@ -17534,7 +17534,7 @@ static int __pyx_f_17poker_eval_faster_11eval_cython_4main_create_deck(__Pyx_mem
 */
         goto __pyx_L6_break;
 
-        /* "poker_eval_faster/eval_cython/main.pyx":65
+        /* "poker_eval_faster/eval_cython/main.pyx":62
  *         flag = True
  *         for j in range(len_dead_cards):
  *             if dead_cards[j] == i:             # <<<<<<<<<<<<<<
@@ -17545,7 +17545,7 @@ static int __pyx_f_17poker_eval_faster_11eval_cython_4main_create_deck(__Pyx_mem
     }
     __pyx_L6_break:;
 
-    /* "poker_eval_faster/eval_cython/main.pyx":68
+    /* "poker_eval_faster/eval_cython/main.pyx":65
  *                 flag = False
  *                 break
  *         if flag:             # <<<<<<<<<<<<<<
@@ -17554,7 +17554,7 @@ static int __pyx_f_17poker_eval_faster_11eval_cython_4main_create_deck(__Pyx_mem
 */
     if (__pyx_v_flag) {
 
-      /* "poker_eval_faster/eval_cython/main.pyx":69
+      /* "poker_eval_faster/eval_cython/main.pyx":66
  *                 break
  *         if flag:
  *             results[num_cards] = i             # <<<<<<<<<<<<<<
@@ -17563,7 +17563,7 @@ static int __pyx_f_17poker_eval_faster_11eval_cython_4main_create_deck(__Pyx_mem
 */
       (__pyx_v_results[__pyx_v_num_cards]) = __pyx_v_i;
 
-      /* "poker_eval_faster/eval_cython/main.pyx":70
+      /* "poker_eval_faster/eval_cython/main.pyx":67
  *         if flag:
  *             results[num_cards] = i
  *             num_cards += 1             # <<<<<<<<<<<<<<
@@ -17572,7 +17572,7 @@ static int __pyx_f_17poker_eval_faster_11eval_cython_4main_create_deck(__Pyx_mem
 */
       __pyx_v_num_cards = (__pyx_v_num_cards + 1);
 
-      /* "poker_eval_faster/eval_cython/main.pyx":68
+      /* "poker_eval_faster/eval_cython/main.pyx":65
  *                 flag = False
  *                 break
  *         if flag:             # <<<<<<<<<<<<<<
@@ -17582,7 +17582,7 @@ static int __pyx_f_17poker_eval_faster_11eval_cython_4main_create_deck(__Pyx_mem
     }
   }
 
-  /* "poker_eval_faster/eval_cython/main.pyx":72
+  /* "poker_eval_faster/eval_cython/main.pyx":69
  *             num_cards += 1
  * 
  *     return num_cards             # <<<<<<<<<<<<<<
@@ -17590,12 +17590,12 @@ static int __pyx_f_17poker_eval_faster_11eval_cython_4main_create_deck(__Pyx_mem
   __pyx_r = __pyx_v_num_cards;
   goto __pyx_L0;
 
-  /* "poker_eval_faster/eval_cython/main.pyx":50
+  /* "poker_eval_faster/eval_cython/main.pyx":47
  * 
  * 
  * cdef int create_deck(int[:] dead_cards, int len_dead_cards, int results[]):             # <<<<<<<<<<<<<<
  *     """
- *     Create all deck cards (int 1 to 53) less dead cards.
+ *     Create all deck cards (int 1 to 52) less dead cards.
 */
 
   /* function exit code */
@@ -19634,8 +19634,8 @@ __Pyx_RefNannySetupContext("PyInit_main", 0);
  * 
  * 
  * cpdef stdint.uint32_t evaluate_c(h):             # <<<<<<<<<<<<<<
- *     """ Takes a hand as an array of strings (as above)
- *     Returns a dict of the hand's stats.
+ *     """Rank 5 to 7 card ids (1..52). A larger value is a better hand."""
+ *     cdef stdint.uint32_t p = 53
 */
   __pyx_t_11 = __Pyx_CyFunction_New(&__pyx_mdef_17poker_eval_faster_11eval_cython_4main_3evaluate_c, 0, __pyx_mstate_global->__pyx_n_u_evaluate_c, NULL, __pyx_mstate_global->__pyx_n_u_poker_eval_faster_eval_cython_ma, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[1])); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 31, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_11);
@@ -19802,25 +19802,25 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
 static int __Pyx_InitConstants(__pyx_mstatetype *__pyx_mstate) {
   CYTHON_UNUSED_VAR(__pyx_mstate);
   {
-    const struct { const unsigned int length: 8; } index[] = {{2},{68},{35},{54},{37},{60},{24},{52},{26},{34},{44},{13},{16},{29},{33},{45},{22},{15},{27},{179},{37},{30},{32},{1},{1},{1},{1},{2},{1},{8},{5},{6},{15},{23},{25},{7},{6},{2},{6},{35},{9},{30},{50},{8},{38},{20},{32},{22},{30},{37},{5},{8},{4},{20},{8},{15},{3},{15},{18},{4},{9},{1},{9},{17},{18},{4},{5},{3},{4},{9},{8},{5},{15},{6},{9},{9},{5},{10},{6},{8},{8},{8},{5},{6},{7},{10},{8},{8},{12},{4},{9},{1},{2},{10},{5},{13},{5},{8},{21},{8},{7},{4},{10},{4},{8},{4},{7},{2},{5},{3},{4},{4},{6},{4},{7},{34},{3},{12},{14},{11},{10},{19},{14},{12},{2},{4},{10},{17},{13},{8},{12},{10},{12},{19},{5},{4},{5},{4},{4},{6},{8},{6},{6},{6},{6},{1},{26},{48},{87},{114},{1}};
-    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (1437 bytes) */
-const char* const cstring = "BZh91AY&SYt\331\004\260\000\000\243\177\377\377\336\372is\367\376_\277\343\373\010\277\377\377\370@@@@@@@@@\000@@@\000@\000P\005FB\000$\240P*CD\3214\004\323&M\r\023M1\021\223F\232\000\r\000\032\000\320z\236\204\304mOCj\207\032\032\032\032\001\2401\003@d\000\001\246\200\006\200d\000\000\003\tM\020\2314!5Oi\224\306\220\207\245=5=F\237\252f\243!\200F\020d\001\221\3524zd\3211\306\206\206\206\200h\014@\320\031\000\000i\240\001\240\031\000\000\000\307\032\032\032\032\001\2401\003@d\000\001\246\200\006\200d\000\000\003<\336q\351\3231\272d3\014\334\337\344\321\240\214\031\3029\252\224\232\034 \244\211a\002\347\006\014([\266\313g\321\022\246\265\275\3009\005\220\234\237\305\361\236D\362\233W\270\235\306\345}\365\263,!\356%\300\327\303\332\211#\334\202\235\226s\021\376\207\255\274\324\270\361)iW\315f\313\330\362\365\376\251W_\271I\316E\307\177\036\253\224'\234'\377\330B\326L\372\366E\311(\325\236$\213k\203\315\204\327\327l2T\016\232\221\241g\032\032\"\020k\032\305\327F\273\014\016Lz\367\366o\231\\\003Y\225UN\247\312GH\r\257U\312\006\263$]\245p\270\036\242\236\303uQw\036F\215%\001u\320\261\215\025XRU\366\325N\307\275\037\370\356\246\307\013\260\013\267F#\372Z\204\021\207\037tWP\271$\234v^\266/AK/pG\256\340\204\031'C2-0WI\243S\347}2\245f\0018\236\313\344#\311\324z\264\263b7\341\004\021\352Q\230\210\360\313\370\314\rs\343\345\251\351\255%\352\337\t\367\254\355\266Od\030uv<\t_\rX\312\326C\311-\032\376\271&\200\300w\201\022URTq\307\023`\211)\317\235e&\033\t\2760\235\313\333\202\347\324\346\014\205UM<\2672o\005~\215\234\215\313\366\215sw\213\307#Po\364\266U\203\3761\"<\214)\207}\344\027\333^c\223\224\227 O\272Y\354t\201\315qb\317\265\343\002|\275\374\230\212\\\3522U\252;~\013\235\035\303B\307?K\022\030\202,\347r\357\350\372\3347\364\357z\344\331dS0\210\325\277\006\244\346\246\224\2775\207\247\245\352\032\317<\370\367\244[\026c#GgM#\000\274\014\230\377\023N:\2104\034\206%\007M\302\261\322q\234a\265\257f\255S\223\tC\2461q\3312=Xxg\222\010\303\243\227-\337\213\"\027t}\357\306Iu\303r""\322T\333\215V\t)\312\007N\270\221\203\216M\013d\257J\365\rG|\361v\363\240H\250\370C\342M\272v\343%\205j\031D\372\354D\346\242m\241\344\023;&\317L\266O*\r\273\031:;:\335\010;c\271:\204\360Y\265XE \225S\304\364\215,&g\245\303`L\356\221\024&\004A\206!U\341\230\353\201\331\260\300b`R\020\177\r\016_|X\325\221$\225\273H\005d\201P\264k\343B\240\\v\022\026}\002\003r:\223\005:;\214?\223\237l\214\035\212\037bHI\247\215\233\203p\226)\214\366\2059\010\204\230\316E\251\226\232\255J\227\225ZHK\250\307\021\217L*\323\204-1`r\331\306\310-\272\376\330[\210XI\303\021\340\006 \004e-s\002t\002f\220\304\272\005\271\353\r~\326ms\032z\332x\246\033\346\317\221\223\232\333*\242S:\353\325\267\232\270\203\2616\250\325\234\267O\026jg\2045\023`N\251\322\023\307\010\211\003\241$\250}\224,jR\217\n\2533w\254\324w\010\240\367D\344\354!\261d\305g\261$$\"\226\250\365\250Hj\300N$\310\315o\271-}\240\272\013i\231\231\2447{r:(\031\222\273X\227\007\311\306x\366G\n\006\037\203H\241\304X\274\024\034\311\231\316l\231!!\273\372\370\225\346k\334\335\313\257\023\252\233\233\320\344\307>\014\216\330\256\242\352\004qQ\354\252i\260@\330\340\222'L\357\311\254`\033:\343\310\320\206F@X+\306\242\240\235\204m\336\334\232\206&f*n\313\033\214\273\257\021\320\331\301F\220\340\363vn\302\346\255\316r\210\243\275y\225\036t\347\233I\301\336\222\233\272\232\235\216\335\311P\325\255\266q\206\211\031\r\267\203e\350\030N.5\366A\254\272&O\032\3662\036\034\330\253LDl\330\265&\334 \227.\241\345\"\252\261!\335\231\371\337!W\027\306\330\027\303\324\331*1\223\345W\204$\005\213\271f#/\307hE\2268\030\010\311\222\021\324\314\250\332j \266\213\0001\303\034\311HoEN\217\203R\234\212\274\007}\237n\226(\025R\227I\346MVF\035\254Z\232\232q\014\317*\371Sy\365\225\363\361\030\252\200+\003\027Tt\013\244\351D\341\000\260\222\t\030\273\211\r\361>\320M\340M\276\020\265?j\027\260\216\214d\367\300og\210\315&:`\301\201(\262%\017\032\207O!z\377X\276#w\027\314c\2702\211w\317\267\301\3169x\270\263\227\217c\222\310\301\315\313\375\337\031\242\3163\350\302""\274\365K.\360\252\255\031|8h\334\252\177\264\033\221Qx\243\026\027\3461\215\346\227M7}\342\356H\247\n\022\016\233 \226\000";
-    PyObject *data = __Pyx_DecompressString(cstring, 1437, 2);
+    const struct { const unsigned int length: 8; } index[] = {{2},{68},{35},{54},{37},{60},{24},{52},{26},{34},{44},{13},{16},{29},{33},{45},{22},{15},{27},{179},{37},{30},{32},{1},{1},{1},{1},{2},{1},{8},{5},{6},{15},{23},{25},{7},{6},{2},{6},{35},{9},{30},{50},{8},{38},{20},{32},{22},{30},{37},{5},{8},{4},{20},{8},{15},{3},{15},{18},{4},{9},{1},{9},{17},{18},{4},{5},{3},{4},{9},{8},{5},{15},{6},{9},{9},{5},{10},{6},{8},{8},{8},{5},{6},{7},{10},{8},{8},{12},{4},{9},{1},{2},{10},{5},{13},{5},{8},{21},{8},{7},{4},{10},{4},{8},{4},{7},{2},{5},{3},{4},{4},{6},{4},{7},{34},{3},{12},{14},{11},{10},{19},{14},{12},{2},{4},{10},{17},{13},{8},{12},{10},{12},{19},{5},{4},{5},{4},{4},{6},{8},{6},{6},{6},{6},{1},{26},{48},{85},{114},{1}};
+    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (1428 bytes) */
+const char* const cstring = "BZh91AY&SYi- \243\000\000\242\177\377\377\336\372js\367\376_\277\343\373\010\277\377\377\370@@@@@@@@@\000@@@\000@\000P\005^\271\010\326\202J\t\003Wp\32150\214\223\021\223\020\024\365<\246L\232\032i\243@\000\000\000\032i\221\220\006\232\025A\240\r\006\203@\003@\000\000\r4\000\000\000\000\003\3246\240\224\321\t\243B\023T\366\246Li\010\331CM\032z\206\214\201\240\000\000\006\206\201\200\201\306\206\206\206\200h\014@\320\031\000\000i\240\001\240\031\000\000\000\302Q \247\224\323#j\017Pd\311\247\2504\000\000\000\001\240\000\000\320dd\310\355S~j\224\025\ne:\237\215V\254\212*\221\252W\222\226\003\2502;C\006\255\205\024am\253\264\370eU\255\366\356\216\001PN\017\264[\347\266\235\263l]\224\332n\344\222D\275\310\010\376\261=\262\005GD\221\332\202\234\327\271\200\375\267\255\376\nXx\224\263\253\344\262e\330\357\364\375\231WOj\223\234\213\016\375\315\026(O(O\376]\013I3\275\252,IF\214\260$_\246\017\005\323]\353\356\305\354\343R4Ds!\242!\006\255\253\212tk\240\366Rz\231u\266\014\260\001\246\276.,<\177M\016 5\374\030+\034\225\321\025\212\336`\216\274<\366\351$X#F\214\212\003\023\204C\220\212\2700\224\373\n\303\255\346I=\036D\345o9\343\026!\240\375v@\021\206H\341:\206\n(\337\277\035\243\033\360\257\036\354\332\254\020\006I\302\275\270\2234\351L\312\220\362\246\342\\X\025\n\257\310Bm\275h\356]\247A\311\000A#\302\204DGV_l\300\323=\275\372\2355\234\272\326\272|\267\273k\223\336\202\356>g\201+]\243\t_z\036If\326\365\t4\005\303\274\010\222\252\222\243\2168\232\344IN|\013\0310\327M\360\204\356Z\375\365\301\241\313\231\n\252\231\367\354b\335J\366\365n6\357\214k\033:\375\311\026as\024\227\220>\020lj\222\n\340Oca\032\325\350H-\306\340\007'\017\261\362X\034\353\013\006}o\027\023\335\3631b)c\214\305V\250\350u,p\364L\313\316\016&$0@\221\250fz\263\354\333f;\024\350\024 \031(\010\223X\322b\326k3\213j0\246h\325\023\236)\355\345\221~\014\306&n\316\232E\301h\0311\372M8\352 \314r\030\224\034V\n\307\021\266qv\266\265\355Z\247&\022\207L`\343\262du\241\341\236H\"\356\035\334vy\370\220\272C\357>\331%\311""\r\273IS^\025W$\247(\035:\332E\31694-R\265+\3065\035\362\301\333\304\201\"\243\335\017\2016\342\327\204\225\325\250c\023\344\274\211\315D\3333\272&vM\226x\352\2364\033f\022tsr:\020t\007\246\352\205O\277e\301-\002\352\252\226:\032Y\314\317&\365\341K\262\021@\300\224,\304\025\214~Np6o,\030\244\025\004$\317[2\310/iP\224]n\272\001q\036\2504j\362\020\253\030\035\002\021\2530\200\330\2164\301N\036\213\017\335\340\327\"\347b\207\205$$\323\302\366\337m\371`\230\313XSp\210I\214\244_Ls\321}*ZUi!.3\014\006:aV\236$I\2433-9\226\373]&\300\211\210Y\311\206&\314\014<\021\225\331\314\n\220\nZCA\342\026\307\2545\271\3715\214)\351\347\327\230oM\237\023\0274\2665D\246rW\217_:\270\003\2616\250\325\234\266O\006jet5\023\\N\251\322\023\306\374D\201\320\222T<4/4)GUU\231\271oj;\204P{\"rv\020\3302b\263\324\222\022\021K\352=j\022\032\260\023\21122[\326%\247\236\026A~y\031\031\303r\354G\r\003\"Vk\311o\276.3\307dp\240]\345\347\0246\213\007\202\203\230\261(W\0023\006`\265'\310\035Y=\342\375S\3102\262\371SvIm#\034`o4y\275\030\251\271j\246\234\317l\317\242W\031\345\243L\3005\363\207i\241\014\214\200\274X\315EY:\002\365\215\271\240bfB\246\314p\260\313\244\361\034-\224\024i\016\0177f\346,h\330\346\350\212;\327\234\250\363\247\004\332N\016\364\224\335\324\324\357:\026%CF\226\325\266\032$b6\275\366\307\310.\234Xkj\203IdL\236\025\346d<9\251V\230\010\325\251hM\260A-\335\003\312EUbC\2733\360>\"\256\017\205\367\026\273\315\325*1\213\343W\204$\005\345\234\275\210\307\320\276\021z\302\342\341\030\262B8\331\225\033=\004\027\346\256\003\013\260\310\224\206\362T\350\3675)\270\253\276;\352\361\347y@\252\224\270\217\002j\317@\364\204\235:lr\233\354\230\227\222\354[I\213\256\245xB@\244\246,$\244y#\272\200\330\252\202F\016\342C|o\254\023u\023oB\026\207\347\302\354#\207\t=\256\033\263\264k\231\307\224QB\002\340\200}XO\361N\037(\272\n\021u\030\027g\231\007\242\350z\325)Q\243\372\233\030\275\227\201\317\317>8\203\320\341\000M(`\210\2024\000B7}2\2110K\264\2460rZ\234R\005\203W:\007\207\220\031\343\276\337\370\273\222)""\302\204\203Ii\005\030";
+    PyObject *data = __Pyx_DecompressString(cstring, 1428, 2);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (1292 bytes) */
-const char* const cstring = "x\332}V\317o\0247\024\016\020\nJ\251\350\017!\265\252T9\225\322M*\030\010\245R\325\246\251\002\244m\016@\000\321K\017\226\327~\273\353f\306vlO\262\223^8\356q\216{\334c\216=r\344O\340\230#\177\002\177B\337\363\314f7\244\352a<\036\373\275\347\367\276\357{\336\375\221m\3459S\272\000\023\2645\2019\017\022\2246\375\331\"[Q\254(Cd]`\332(\030\202b\302(fld!\327h~\277\354\365\300\263\003\r\207LY\010i\013\206\316\006`!z\255 <\020\206Y\223WLz\020\021\230`\335\306)\016Dd:0iM\324\375\322\226\001\017a\005\024\326W\031zQ(\021\202\356\033\026-Cgu+\305i,\350\310\326\250\r|\350u\024\335\034Z\203&\251\236\267\305\377\371\246\262\330\241\216\003\026+\007\254\323\256G/LHe\314\\\0323\364\320\010U\234\303\356\341<`\272\001\2411\332.\\\254X\030\010\014\035K\207\311\365\254g\262\212\003k2\341\275\2502\266=th\211\320\376\216\330>\023f/d\n\221A\2733\013Y\377\350\314\367\373\233;\251\022[\242g\217umiT`\253b\210\351\254\250\265\235\363I7,\226\316Y\217\207\357\230\003\221k\244\333*\270I\0146)ud\207\022\351`\326\204H\347&\353\243\327\324\270\251\013IK\307l<JH\375AHa\n\2174r\207j:\315\2235\354\240\371c\213t%\372\037$$\0103\005\271\356\202G\"\221&\222\016\236\2374b\330\356\366\356\255{?\334K\322\363\360\027f\0260\361\256\314Q\035(9*\267\324y\304\300Da\310\330N\217U\266d\006\260\002\224\216C\273y\2078\000\303\002D\232\260N\342[D\204\204\243;f\334i\271\323\007@\336\277\212<@\366\344\014\256\230r+b!%\204)\320\317#8V\210*A\213=s\004\336\3168xaR\375\030\022\025\177\000\036\305\027\241\240o\333\245\242\262\315\316Z\226\375\"\224\342\206\000\242r\031btg(m\236SB\310Z&\272rc\256c\310\250Iw\363\375\345\251P7\225\016t2\244\363\373\222\255\022\207\375\244Q\252\201H\202a\004\023S\003\316\272_\207\306EQ\236A\037\001\333\370\231\3359\247`c\221\274\236(\363\3108\367\240J\t\2343U\246R\2155\267\220\314\003-r\334\225\332\350\210\233M\301\233\316\356\201\347\200b\342=\021\220\357\333i\336\004\277]\010m2W\r7\232\213D\235\251\365\374\032\351\364\264\3443\373\247\253\345)\003\"\317\255L\267\021U\300\260\203D\366\037\273""\215\300)F{\231e[\317\037\354\354l\347\271vA\207]\021\007\234\357VC|\036\242`\371c\304\361\031\364\236\303~\tF\002\265B6\353\n\244n\032\2317\362\021\2412R\333LZ\217\215\253\r\204\256\010@\017w\030[\"b\244Y\316\247\223>D\"\203>\321\232k\324\254\027\022=\344\236\264\256\222(\317\210\305P=\364\244(\234+\312\215+\352\2164p\035xC\001f\211\r\3179\222\217L\340\253,R\017\202\367\326\023\031%%+\001%\0341\r|GJ\246\247shG\214\323\313E?\240*\n\021\333{\202n\335\246B\232\265\326\245\221\344\213%\204HQy\377H;zR\226\003\2558\327\005\335F\370\246\273\214\262<\005\246\221`\253C\236[\2418^\r\312\323\305\302\323\305\3029\t\006G(\350\262.R]8\226\264eD1\033Q\3418\302!\016\016\013v\025\326`\035\030\207(:\341\021\013J\210\036\274\222\316i4\233\323hFG:\3538G\235r)\234\246\n\323|\000r/\224E\363\325\026L\323\204\177\232\225\306i\271\207\331m\233\251\335A[\t\347\373\245\310\233t}\227~\276f\235u:kR\230[@\310p\332\327!q\211\027\\[0\316\332\006M\3636\231\271\3714R\222;\001\214\313\036\367\300\205h\361\361%\351'\3422\347\2456\361\273\273e\002\253t(\262\244\022\010\303\246\021Z\364\323\277\203\005b\010-\320\203\255\236\337\276\211\215\031\323\300\276][h~\304\271B\330\336,\260\311\205wK\013\227\277\032?}\367\301\302\345\345\311\245\311\372d\353d\361\352\350\362\350E\275\\\257\237\\\275>\362\365\247\365z\275U?=\271zm\364\033M\337.^yY\216\356\217\272\365\245\372\373\361\305\361\362\334\316\207\243\3657\013+\223\247'\213\037\327K\343\257\307\030\355\312\313\252\276R\3577\261\276\030/\217\177\232\364\216\357\037\213\267\347M\256\177|\362\321'\365\215Z\324\177O\326\216\327O\256}V\337\255\377\234\\\230|~|\343X\375\363\315\253\213\257V_\257\274\336\177\273\270\364f\351\3131\346\207GM\304\223\177\001\273S\225\022";
-    PyObject *data = __Pyx_DecompressString(cstring, 1292, 1);
+    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (1289 bytes) */
+const char* const cstring = "x\332}VMo\024G\0205`\002\"D\220DH\211\242H\355H\316\332\021\014\230\020)J\034G\006\234\304\007\300\200\310%\207V\357t\355n\3073\335\355\376\260w\234\013\307=\316q\217{\3641G\216\374\004\216>\372'\344'\244\252g\326\273\306Q\016\323\323\323]U]\365\336\253\336\375\201m\026\005\223\252\004\355\225\321\236Y\0079H\245\373\263E\266,Y\031}`]`JK\030\202dBK\246M`\276Ph\3760\366z\340\330\276\202\003&\r\370\264\005Ck<0\037\234\222\340\037\t\315\214.*\226;\020\001\230`\335\306)\014D`\312\263\334\350\240\372\321D\217\207\260\022J\343\252\014\275(\224\360^\3655\013\206\241\263\274\223\3424\026tdk\324\006>p*\210n\001\255A\223T\317\231\362\377|SY\354@\205\001\013\225\005\326i\327\203\023\332\2472f.\215\031z(\204*\314a\367x\0360\325\200\320\030m\2256T\314\017\004\206\016\321br=\343X^\205\201\321\231pNT\031\333\032Z\264Dh\177Cl_\010\275\3533\211\310\240\335\231\205\254\177x\346\373\375\315\355T\211\211\350\331c]\023\265\364lE\0141\235e\271\272}>\351\206\305h\255qx\370\266\336\027\205B\272\215\204\333\304`\223R'\357P\"\035\314\232\020\351\334f}\364\232\0327u!i\351\230\365'\t\251\337\t)L\341\211B\356PM\247y\262\206\0354\177j\220\256D\377\243\204\004a&\241P]pH$\322D\322\301\363\223F4\333\331\332\271\363\340\373\007Iz\016\376\304\314<&\336\315\013T\007J\216\312\215\252\010\030\230(\364\031\333\356\261\312D\246\001+@\351X\264\233w\010\003\320\314C\240\t\353$\276E@H8\272c\306\235\226;\265\017\344\375\213(<d\317\316\340\212)\267\"\026y\016~\n\364\313\000\226\225\242J\320b\317\034\20233\016^\351T?\206D\305\357\203C\361\005(\351\333t\251\250l\243\263\232e?\013)\271&\200\250\\\206\030\335\033\346\246((!d-\023\335|}\256c\310\250Iw\343\375\345\251P7\244\362t2\244\363\3739[!\016\373I\243T\003\221\004\303\000:\244\006\234u\277\362\215\213\244<\275:\004\266\376\023\273wN\301\332 y=\021\213\3008w c\016\2343\031S\251\332\350;H\346\276\022\005\356\346J\253\200\233M\301\033\326\354\202\343\200b\342=\341\221\357\273i\336\004\277[\n\2453[\r\327\233\213D\236\251\365\374\032\351\364\264\3443\373\247\253""\361\224\001Q\024&O\267\021U\300\260\203D\366\037\273\215\300)F{\231e\233/\037moo\025\205\262^\371\035\021\006\234\357TC|\036\243`\371S\304\361\005\364^\302^\004\235\003\265B6\353\n\244n\032\2317\362\021\276\322\2712Yn\0346\256\322\340\273\302\003=\334b\354\034\021#\315r>\235\364!\020\031\364\211\326\\\241f\235\310\321#\337\315\215\255r\224g\300b\250\036zR\024\316%\345\306%uG\032\270\362\274\241\000\263\304\206\347\034\311G&\360\025\313\324\203\340\234qDF\244ds@\t\007L\003\337\201\222\351\251\002\332\021\343\364\n\321\367\250\212R\204\366\236\240[\267\251\220f\255u\3249\371b\t>PT\336?T\226\236\224\345@I\316UI\267\021\276\351.\243,O\201i$\330\352\220\027FH\216W\203tt\261\360t\261pN\202\301\021J\272\254\313T\027\216\221\266\264(g#*\034G8\300\301b\301\266\302\032\214\005m\021E+\034bA\t\321\203W\3229\215fs\032\315\350Hk,\347\250S\236\013\253\250\3024\037@\276\353c\331|\265\005\3234\341\237fQ[\225\357bv[zj\267\337V\302\371^\024E\223\256\353\322\317\327\254\263NgM\ns\013\010\031N\373\312'.\361\202k\013\306Y\333\240i\336&37\237FJr'\200q\331\341\036X\037\014>.\222~\002.s\036\225\016\337\336\217\t\254hQdI%\340\207M#\264\350\247\177\007\013\304\020Z\240\007[9\277}\033\0333\244\201}\263\272\320\374\210s\211\260\275[`\223\013'\213_\216\237\377\363\301\302\345\245\311\245\311\332d\363x\361\352\350\362\350U\275T\257\035_\2751r\365'\365Z\275Y\077\077\276z}\364+MO\026\257\274\216\243\207\243n}\251\376n|q\2744\267\363\341h\355\335\302\362\344\371\361\342\315\372\332\370\2531F\273\362\272\252\257\324{M\254\317\307K\343\037'\275\243\207G\342\344\274\311\215\233\307\037}\\\337\252E\375\327d\365h\355\370\372\247\365\375\372\217\311\205\311gG\267\216\344\337_\277\271\370f\345\355\362\333\275\223\305k\357\256}1\306\374\360\250\211x\366/\014z\224\366";
+    PyObject *data = __Pyx_DecompressString(cstring, 1289, 1);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #else /* compression: none (2405 bytes) */
-const char* const bytes = ": All dimensions preceding dimension %d must be indexed and not slicedBuffer view does not expose stridesCan only create a buffer that is contiguous in memory.Cannot assign to read-only memoryviewCannot create writable memory view from read-only memoryviewCannot index with type 'Cannot transpose memoryview with indirect dimensionsDimension %d is not directEmpty shape tuple for cython.array. Expected HandRanks.dat or HandRanks.dat.gzHandRanks.datHandRanks.dat.gzIndex out of bounds (axis %d)Indirect dimensions not supportedInvalid mode, expected 'c' or 'fortran', got Invalid shape in axis <MemoryView of Missing HandRanks table in Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the 'annotation_typing' directive to False.Out of bounds on buffer access (axis Step may not be zero (axis %d)Unable to convert item to object.>')..?add_note and  at 0xcollections.abc<contiguous and direct><contiguous and indirect>disableenablegc (got got differing extents in dimension isenableditemsize <= 0 for cython.arrayno default __reduce__ due to non-trivial __cinit__ object>poker_eval_faster/eval_cython/main.pyx<strided and direct><strided and direct or indirect><strided and indirect>unable to allocate array data.unable to allocate shape and strides.ASCIIEllipsisPath__Pyx_PyDict_NextRefSequenceView.MemoryViewabcallocate_bufferasyncio.coroutinesbasebase_pathc__class____class_getitem__cline_in_tracebackcopycountdatdatadata_path__dict__dtypedtype_is_objectencode__enter__enumerateerrorevaluate_cexists__exit____file__file_objflagsformatfortranfrombufferfromfile__func____getstate__gzipgzip_pathhid__import__index_is_coroutineitemsitemsize_load_handranks_table__main__memviewmode__module__name__name__ndim__new__npnumpyobjopenpackparentpathpathlibpoker_eval_faster.eval_cython.mainpop__pyx_capi____pyx_checksum__pyx_state__pyx_type__pyx_unpickle_Enum__pyx_vtable____qualname__rbread__reduce____reduce_cython____redu""ce_ex__register__set_name__setdefault__setstate____setstate_cython__shapesizestartstepstopstruct__test__uint32unpackupdatevaluesx__Pyx_memviewslice\000handdatint (__Pyx_memviewslice, int, int *)\000create_deck\320\000 \240\001\360\n\000\005\036\230Q\360\006\000\005!\240\003\2401\240A\330\004\010\210\005\210U\220!\2201\330\010\017\210r\220\022\2201\220A\220Q\330\010\014\210G\2201\220A\340\004\007\200u\210B\210b\220\003\2205\230\002\230!\330\010\014\210G\2201\220A\340\004\013\2101\320\000%\240Q\330\004\020\220\n\230\"\230A\330\004\007\200y\220\007\220q\330\010\017\210r\220\031\230!\230;\240f\250B\250a\340\004\020\220\n\230\"\230A\330\004\007\200y\220\007\220q\330\017\020\330\r\021\220\025\220a\220{\240)\2501\330\014\023\2202\220[\240\001\240\030\250\025\250d\260&\270\002\270(\300%\300q\340\004\n\320\n\033\2301\330\010%\240Q\240aO";
+    #else /* compression: none (2403 bytes) */
+const char* const bytes = ": All dimensions preceding dimension %d must be indexed and not slicedBuffer view does not expose stridesCan only create a buffer that is contiguous in memory.Cannot assign to read-only memoryviewCannot create writable memory view from read-only memoryviewCannot index with type 'Cannot transpose memoryview with indirect dimensionsDimension %d is not directEmpty shape tuple for cython.array. Expected HandRanks.dat or HandRanks.dat.gzHandRanks.datHandRanks.dat.gzIndex out of bounds (axis %d)Indirect dimensions not supportedInvalid mode, expected 'c' or 'fortran', got Invalid shape in axis <MemoryView of Missing HandRanks table in Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the 'annotation_typing' directive to False.Out of bounds on buffer access (axis Step may not be zero (axis %d)Unable to convert item to object.>')..?add_note and  at 0xcollections.abc<contiguous and direct><contiguous and indirect>disableenablegc (got got differing extents in dimension isenableditemsize <= 0 for cython.arrayno default __reduce__ due to non-trivial __cinit__ object>poker_eval_faster/eval_cython/main.pyx<strided and direct><strided and direct or indirect><strided and indirect>unable to allocate array data.unable to allocate shape and strides.ASCIIEllipsisPath__Pyx_PyDict_NextRefSequenceView.MemoryViewabcallocate_bufferasyncio.coroutinesbasebase_pathc__class____class_getitem__cline_in_tracebackcopycountdatdatadata_path__dict__dtypedtype_is_objectencode__enter__enumerateerrorevaluate_cexists__exit____file__file_objflagsformatfortranfrombufferfromfile__func____getstate__gzipgzip_pathhid__import__index_is_coroutineitemsitemsize_load_handranks_table__main__memviewmode__module__name__name__ndim__new__npnumpyobjopenpackparentpathpathlibpoker_eval_faster.eval_cython.mainpop__pyx_capi____pyx_checksum__pyx_state__pyx_type__pyx_unpickle_Enum__pyx_vtable____qualname__rbread__reduce____reduce_cython____redu""ce_ex__register__set_name__setdefault__setstate____setstate_cython__shapesizestartstepstopstruct__test__uint32unpackupdatevaluesx__Pyx_memviewslice\000handdatint (__Pyx_memviewslice, int, int *)\000create_deck\320\000 \240\001\340\004\035\230Q\360\006\000\005!\240\003\2401\240A\330\004\010\210\005\210U\220!\2201\330\010\017\210r\220\022\2201\220A\220Q\330\010\014\210G\2201\220A\340\004\007\200u\210B\210b\220\003\2205\230\002\230!\330\010\014\210G\2201\220A\340\004\013\2101\320\000%\240Q\330\004\020\220\n\230\"\230A\330\004\007\200y\220\007\220q\330\010\017\210r\220\031\230!\230;\240f\250B\250a\340\004\020\220\n\230\"\230A\330\004\007\200y\220\007\220q\330\017\020\330\r\021\220\025\220a\220{\240)\2501\330\014\023\2202\220[\240\001\240\030\250\025\250d\260&\270\002\270(\300%\300q\340\004\n\320\n\033\2301\330\010%\240Q\240aO";
     PyObject *data = NULL;
     CYTHON_UNUSED_VAR(__Pyx_DecompressString);
     #endif

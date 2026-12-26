@@ -419,7 +419,8 @@ def evaluate_hands(hands, board=None, eq=True, incomplete_board=False) -> List[f
     """
     :param hands: List[List[str, str]] or List[List[int, int]]
     :param board: List[str] or List[int] or None
-    :param eq: return equity or combos (win, win... tie, tie...)
+    :param eq: return equity or combos (win, win... tie, tie...); a k-way tie adds 1/k to each tied hand
+    :param incomplete_board: ignored; a board under 5 cards is always completed
     :return: List[float] equity hands or combos
     """
     hands_cards = _normalize_cards([card for hand in hands for card in hand])
@@ -447,10 +448,10 @@ def evaluate_hands(hands, board=None, eq=True, incomplete_board=False) -> List[f
 def evaluate_one_hand_vs_all(hand, board, eq=True, incomplete_board=False):
     """
     :param hand: List[str, str] or List[int, int]
-    :param board: List[str] or List[int]
-    :param eq: return equity or combos (win, tie, lose)
+    :param board: List[str] or List[int], 3 to 5 cards (not validated)
+    :param eq: return equity or combos (wins, ties / 2, losses)
     :param incomplete_board: if False and board < 5 cards, complete it with all possible combinations
-    :return: List[float] equity hand or combos
+    :return: float equity or List[float] combos
     """
     cards = _normalize_cards(list(hand) + list(board))
     if _cards_have_duplicates(cards):
@@ -475,7 +476,7 @@ def distribution_one_hand_vs_all(hand, board, sort_distributions=False):
     # create mask for no cards in sort equity
     mask = np.ones(53, dtype='bool')
     mask[cards] = False
-    mask[0] = False  # (cards 1-53)
+    mask[0] = False  # card ids are 1..52
     # evaluate
     ev = evaluate_one_hand_vs_all_c(cards, distributions, incomplete_board=False)
 
@@ -758,7 +759,8 @@ def _parse_range_notation_cached(range_str: str) -> Tuple[Tuple[int, int], ...]:
     - Conjuntos concretos: "AsKs,AdKd"
     - No pares: "AK", "AKs", "AKo"
     - Con "+" en el segundo rango: "A2+" (A2..AK), "A2s+", "K9o+".
-    Nota: No soporta aún rangos con "-" ni pesos.
+    - Con "-": "66-99", "ATs-A2s", "K9-KQ" (misma carta alta en ambos extremos).
+    Nota: no soporta pesos ni "+" combinado con "-".
     """
     def rank_index(r: str) -> int:
         return RANKS_STR.index(r)

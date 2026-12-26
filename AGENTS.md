@@ -1,53 +1,30 @@
 # Repository Guidelines
 
-## Project Structure & Module Organization
-`poker_eval_faster/` contains the public Python API (`__init__.py`, `main.py`), packaged data in `data/HandRanks.dat`, and the Cython core in `eval_cython/` (`.pyx`, `.pxd`). Put functional changes in the Python API only when they do not belong in the Cython evaluator. Tests live in `tests/` and follow `test_*.py` naming. Benchmarks live in `benchmarks/`. Treat `build/` and `poker_eval_faster.egg-info/` as generated artifacts, not source.
+Cython hand evaluator with a Python API and the `poker-eval` CLI. Usage, build and release steps: [README.md](README.md).
 
-## Build, Test, and Development Commands
-Use an editable install so Cython extensions build and the CLI is registered:
+## Build and test
 
 ```bash
-python -m pip install -e .
+uv sync --extra dev
+uv run python -m pytest tests -q
 ```
 
-Rebuild compiled extensions in place after editing `.pyx` or `.pxd` files:
+- The `.c` files in `poker_eval_faster/eval_cython/` are generated but committed: installs and wheels build
+  without Cython and compile them as they are. After editing a `.pyx` or `.pxd`, run
+  `uv run python setup.py build_ext --inplace` and commit the `.c` too.
+- A new extension module goes in `EXTENSION_NAMES` (`setup.py`).
 
-```bash
-python setup.py build_ext --inplace
-```
+## Conventions
 
-Run the test suite:
+- Keep small Python wrappers in `main.py` and performance-critical loops in `eval_cython/`.
+- Card ids are `1..52` in `int32` arrays; strings are rank plus suit (`Ac`, `Th`).
+- Most Cython kernels do not validate their input and bounds checks are off; validate in the Python API.
+- Cover every behavior change in `tests/test_<feature>.py`. For a speed-sensitive path, also add or update a
+  benchmark in `benchmarks/` rather than weakening correctness tests.
+- Commits: short imperative summaries, often in Spanish.
 
-```bash
-python -m pytest tests -v
-```
+## Data
 
-Run the lightweight benchmark script:
-
-```bash
-python benchmarks/benchmark_basic.py --iters 50000
-```
-
-Optional benchmark tests require `pytest-benchmark`:
-
-```bash
-python -m pytest benchmarks -q --benchmark-min-time=0.1
-```
-
-## Coding Style & Naming Conventions
-Follow the existing Python/Cython style: 4-space indentation, `snake_case` for functions, variables, and test names, and concise docstrings only where behavior is not obvious. Keep card encodings and array dtypes consistent with the existing API (`int32` arrays, rank/suit strings like `Ac`, `Th`). Prefer small Python wrappers in `main.py`; keep performance-critical loops in `eval_cython/`.
-
-## Testing Guidelines
-Add or update pytest coverage for every behavior change, especially around duplicate-card handling, incomplete boards, rank parsing, and range notation. Place new tests in `tests/test_<feature>.py`. If a change affects speed-sensitive paths, add or update a benchmark in `benchmarks/` rather than weakening correctness tests.
-
-## Commit & Pull Request Guidelines
-Recent history uses short imperative summaries, often in Spanish, for example: `Agrega pruebas...` or `Optimiza la gestión...`. Keep commits focused and describe the main behavior or performance change. PRs should include: a short problem statement, the affected API or Cython module, exact test/benchmark commands run, and any impact on `HandRanks.dat` usage or extension rebuilding.
-
-## Data & Configuration Notes
-`poker_eval_faster/data/HandRanks.dat` is required at runtime. Do not rename or relocate it without updating packaging in `setup.py` and adding a regression test.
-
-## Cross-repo consumers
-
-Other poker-stack repos may depend on this one. Before changing its exposed
-surface, run from the workspace root:
-`uv run tooling/workspace-index/impact.py libs/poker_eval_faster`
+Git tracks `poker_eval_faster/data/HandRanks.dat.gz`; an uncompressed `HandRanks.dat` beside it is ignored by git and
+takes precedence. One of the two is required at import. Packaging of the data files is declared in both
+`pyproject.toml` (`package-data`) and `MANIFEST.in`.

@@ -138,7 +138,7 @@ The row contains the `13` counts in the stored player order:
 - `C>A=B`
 - `A=B=C`
 
-`lookup_*_ordered(...)` applies a fixed permutation over those `13` buckets so they match the original caller order again. Rust can do exactly the same thing:
+`lookup_*_ordered(...)` applies a fixed permutation over those `13` buckets so they match the original caller order again. A reader in another language does the same:
 
 1. map labels to class ids
 2. sort the three ids and remember which original player each sorted position came from
@@ -200,15 +200,3 @@ For the full `169`-class artifact:
 - entries: `818,805 * 104 = 85,155,720` bytes
 
 Total size: `85,157,116` bytes, about `81.21 MiB`.
-
-## Rust navigation sketch
-
-At read time Rust only needs:
-
-1. read the header
-2. read `class_count` class records
-3. read the flat `u64` entry matrix
-4. compute the packed row index
-5. if the query order differs from sorted class-id order, permute the 13 buckets
-
-No Python-specific object model is required. The file is designed to be readable with plain little-endian byte parsing or with zero-copy structs.

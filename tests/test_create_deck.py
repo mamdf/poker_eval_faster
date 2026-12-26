@@ -1,4 +1,4 @@
-from poker_eval_faster import create_deck_wrapper  # Asegúrate de importar correctamente
+from poker_eval_faster import create_deck_wrapper
 import numpy as np
 
 import pytest

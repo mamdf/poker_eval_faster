@@ -19585,7 +19585,7 @@ PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-PyDoc_STRVAR(__pyx_doc_17poker_eval_faster_11eval_cython_17one_hand_evaluate_4evaluate_one_hand_vs_all_c, "\n    Evaluate one hand vs all other hands in one specific board\n    :param cards: Array int where hand[:2] and board[2:]\n    :param distributions: np.zeros([53,53]) distribution equity per round per card\n    :param incomplete_board: if False and board < 5 cards, complete it with all possible combinations\n    :return: probabilities to [win, tie], distributions\n    ");
+PyDoc_STRVAR(__pyx_doc_17poker_eval_faster_11eval_cython_17one_hand_evaluate_4evaluate_one_hand_vs_all_c, "\n    Evaluate one hand vs all other hands in one specific board\n    :param cards: Array int where hand[:2] and board[2:]\n    :param distributions: np.zeros([53,53]) distribution equity per round per card\n    :param incomplete_board: if False and board < 5 cards, complete it with all possible combinations\n    :return: [wins, ties / 2, losses] counts; `distributions` is filled in place\n    ");
 static PyMethodDef __pyx_mdef_17poker_eval_faster_11eval_cython_17one_hand_evaluate_5evaluate_one_hand_vs_all_c = {"evaluate_one_hand_vs_all_c", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_17poker_eval_faster_11eval_cython_17one_hand_evaluate_5evaluate_one_hand_vs_all_c, __Pyx_METH_FASTCALL|METH_KEYWORDS, __pyx_doc_17poker_eval_faster_11eval_cython_17one_hand_evaluate_4evaluate_one_hand_vs_all_c};
 static PyObject *__pyx_pw_17poker_eval_faster_11eval_cython_17one_hand_evaluate_5evaluate_one_hand_vs_all_c(PyObject *__pyx_self,
 #if CYTHON_METH_FASTCALL

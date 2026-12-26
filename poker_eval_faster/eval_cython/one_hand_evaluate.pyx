@@ -173,7 +173,7 @@ cdef void _evaluate_all_rival_hands(int[:] dead_cards, int len_dead_cards, stdin
                                    stdint.uint32_t eval_board, double results[]):
     """
     Evaluate all rival hands vs eval_hand in one board
-    :param results: array to save number of win and tie per hand
+    :param results: accumulates [wins, ties / 2, losses]
     :return None
     """
     cdef:
@@ -213,7 +213,7 @@ cpdef object evaluate_one_hand_vs_all_c(int[:] cards, double[:,:] distributions,
     :param cards: Array int where hand[:2] and board[2:]
     :param distributions: np.zeros([53,53]) distribution equity per round per card
     :param incomplete_board: if False and board < 5 cards, complete it with all possible combinations
-    :return: probabilities to [win, tie], distributions
+    :return: [wins, ties / 2, losses] counts; `distributions` is filled in place
     """
     cdef:
         stdint.uint32_t tmp_sum, eval_board, eval_hand

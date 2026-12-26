@@ -56,7 +56,7 @@ def _class_id(label: str) -> int:
 def preflop_equity_vs_random(hand: str | Sequence[str | int], num_opponents: int = 1) -> float:
     """Preflop pot share against 1–9 uniform random hands, ties split equally.
 
-    `hand` is a 169 class label ('AKs', 'TT', ' 72o') or two cards. Values for
+    `hand` is a 169 class label ('AKs', 'TT', '72o') or two cards. Values for
     one and two opponents are exact; three or more come from 20M-sample Monte
     Carlo estimates (two-sided 95% Hoeffding radius ~0.03 pp).
     """
