@@ -2,8 +2,8 @@
 
 High-performance poker hand evaluation for Texas Hold’em using Cython-backed extensions. This package provides both a Python API and a convenient CLI to compute equities, hand rankings, and equity distributions efficiently.
 
-> **Archived.** This Cython package is no longer used by the author's other projects, which moved to a
-> separate Rust implementation. It is kept for reference.
+> The author's other projects moved to a separate Rust implementation, so this package is not actively
+> developed. Contributions are welcome.
 
 ## Features
 - Evaluate one hand vs the entire range of possible opponents
