@@ -14,7 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-latest
+          # ubuntu-24.04, no ubuntu-latest: la imagen 26.04 trae Docker 29.4.2, cuyo perfil
+          # seccomp bloquea socketcall(2) y deja sin red a los contenedores manylinux i686.
+          # Se puede volver a ubuntu-latest cuando la imagen traiga Docker >= 29.4.3.
+          - ubuntu-24.04
           - macos-latest
           - windows-latest
 
